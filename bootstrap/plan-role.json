@@ -1,0 +1,15 @@
+{
+  "Name": "Terraform Plan Reader - guardrail",
+  "Description": "Read-only plus list actions azurerm needs during refresh. Cannot modify resources.",
+  "Actions": [
+    "*/read",
+    "Microsoft.Web/sites/config/list/action",
+    "Microsoft.Web/staticSites/listSecrets/action",
+    "Microsoft.CognitiveServices/accounts/listKeys/action",
+    "Microsoft.DocumentDB/databaseAccounts/listKeys/action",
+    "Microsoft.DocumentDB/databaseAccounts/readonlykeys/action",
+    "Microsoft.Storage/storageAccounts/listKeys/action"
+  ],
+  "NotActions": [],
+  "AssignableScopes": ["/subscriptions/<SUB_ID>/resourceGroups/rg-guardrail"]
+}
