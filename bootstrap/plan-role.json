@@ -8,8 +8,12 @@
     "Microsoft.CognitiveServices/accounts/listKeys/action",
     "Microsoft.DocumentDB/databaseAccounts/listKeys/action",
     "Microsoft.DocumentDB/databaseAccounts/readonlykeys/action",
-    "Microsoft.Storage/storageAccounts/listKeys/action"
+    "Microsoft.Storage/storageAccounts/listKeys/action",
+    "Microsoft.DocumentDB/databaseAccounts/listConnectionStrings/action",
+    "Microsoft.Web/staticSites/listAppSettings/action"
   ],
   "NotActions": [],
-  "AssignableScopes": ["/subscriptions/<SUB_ID>/resourceGroups/rg-guardrail"]
+  "AssignableScopes": [
+    "/subscriptions/<SUB_ID>/resourceGroups/rg-guardrail"
+  ]
 }
