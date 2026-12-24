@@ -1,0 +1,13 @@
+name: hello
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  greet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          echo "Runner OS: $RUNNER_OS"
+          ls -la
