@@ -3,6 +3,10 @@
 # after `az login` and `gh auth login`. Usage: GH_OWNER=<you> ./bootstrap/bootstrap.sh
 set -euo pipefail
 
+# Git Bash on Windows rewrites arguments that start with "/" (like Azure resource IDs)
+# into Windows paths. This turns that off so --scope /subscriptions/... reaches Azure intact.
+export MSYS_NO_PATHCONV=1
+
 : "${GH_OWNER:?Set GH_OWNER to your GitHub username}"
 GH_REPO="${GH_REPO:-azure-ai-guardrail}"
 LOCATION="${LOCATION:-eastus}"
@@ -37,9 +41,10 @@ APP_RG_ID=$(az group show -n rg-guardrail --query id -o tsv)
 STATE_CONTAINER_SCOPE="$STATE_SA_ID/blobServices/default/containers/tfstate"
 
 echo "Custom plan role"
-sed "s|<SUB_ID>|$SUB_ID|" bootstrap/plan-role.json > /tmp/plan-role.json
-az role definition create --role-definition @/tmp/plan-role.json -o none || \
-  az role definition update --role-definition @/tmp/plan-role.json -o none
+# Relative path on purpose: Windows az cannot read Git Bash paths such as /tmp
+sed "s|<SUB_ID>|$SUB_ID|" bootstrap/plan-role.json > bootstrap/plan-role.generated.json
+az role definition create --role-definition @bootstrap/plan-role.generated.json -o none || \
+  az role definition update --role-definition @bootstrap/plan-role.generated.json -o none
 echo "Waiting 60 seconds for the role definition to replicate"; sleep 60
 
 assign() { az role assignment create --assignee-object-id "$1" --assignee-principal-type ServicePrincipal \
