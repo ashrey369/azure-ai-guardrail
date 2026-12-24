@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Guardrail demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <h1>AI Guardrail</h1>
+    <p>Type a message. It is screened for prompt-injection attacks and harmful content before it is stored.</p>
+    <form id="screen-form">
+      <label for="message">Message</label>
+      <textarea id="message" maxlength="1000" rows="5" required></textarea>
+      <button type="submit">Screen message</button>
+    </form>
+    <section id="result" aria-live="polite" hidden>
+      <h2 id="decision"></h2>
+      <p id="details"></p>
+    </section>
+  </main>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

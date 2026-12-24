@@ -1,0 +1,6 @@
+body { font-family: system-ui, sans-serif; margin: 0; background: #f6f7f9; color: #1b1f24; }
+main { max-width: 640px; margin: 48px auto; padding: 0 16px; }
+label { display: block; font-weight: 600; margin: 16px 0 8px; }
+textarea { width: 100%; box-sizing: border-box; padding: 12px; font: inherit; border: 1px solid #c9ced6; border-radius: 8px; }
+button { margin-top: 12px; padding: 10px 16px; font: inherit; border: 0; border-radius: 8px; background: #0b5cd5; color: #fff; cursor: pointer; }
+#result { margin-top: 24px; padding: 16px; background: #fff; border: 1px solid #e1e4e8; border-radius: 8px; }
