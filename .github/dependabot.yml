@@ -4,3 +4,15 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+  - package-ecosystem: "pip"
+    directory: "/api"
+    schedule:
+      interval: "weekly"
+    ignore:
+      # azure-functions 2.x needs Python 3.13; the Function runs on 3.12
+      - dependency-name: "azure-functions"
+        versions: [">=2.0.0"]
+  - package-ecosystem: "terraform"
+    directory: "/infra"
+    schedule:
+      interval: "weekly"
