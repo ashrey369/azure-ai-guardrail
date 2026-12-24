@@ -29,7 +29,7 @@ variable "budget_start_date" {
 variable "severity_threshold" {
   description = "Block content at or above this Content Safety severity (0, 2, 4 or 6)."
   type        = number
-  default     = 4
+  default     = 2
 
   validation {
     condition     = contains([2, 4, 6], var.severity_threshold)
