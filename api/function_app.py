@@ -49,11 +49,14 @@ def shield_prompt(credential, text: str) -> bool:
         f"{endpoint}/contentsafety/text:shieldPrompt",
         params={"api-version": PROMPT_SHIELDS_API_VERSION},
         headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
-        json={"userPrompt": text, "documents": []},
+        json={"userPrompt": text, "documents": [text]},  # also screen as a document
         timeout=10,
     )
     response.raise_for_status()
-    return bool(response.json()["userPromptAnalysis"]["attackDetected"])
+    result = response.json()
+    user_attack = bool(result["userPromptAnalysis"]["attackDetected"])
+    document_attack = any(doc["attackDetected"] for doc in result.get("documentsAnalysis", []))
+    return user_attack or document_attack
 
 
 def analyze_harm(safety: ContentSafetyClient, text: str) -> dict:
